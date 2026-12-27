@@ -1,0 +1,137 @@
+{
+  "communities": {
+    "0": [
+      "arduino",
+      "dallastemperature",
+      "esp32_esp32",
+      "esp32_esp32_isrencoderc1",
+      "esp32_esp32_isrencoderc2",
+      "esp32_esp32_loop",
+      "esp32_esp32_safeprint",
+      "esp32_esp32_systemstate",
+      "freertos",
+      "onewire",
+      "semphr",
+      "task",
+      "wire"
+    ],
+    "1": [
+      "esp32_esp32_statelock",
+      "esp32_esp32_stateunlock",
+      "esp32_esp32_taskanalog",
+      "esp32_esp32_taskcamuart",
+      "esp32_esp32_taskencoder",
+      "esp32_esp32_taskimu",
+      "esp32_esp32_taskmonitor",
+      "esp32_esp32_tasktemperature"
+    ],
+    "2": [
+      "esp32_esp32_setmotorpwm",
+      "esp32_esp32_setup",
+      "esp32_esp32_taskcontrol"
+    ],
+    "3": [
+      "esp32_esp32_readultrasoniccm",
+      "esp32_esp32_taskultrasonic"
+    ]
+  },
+  "cohesion": {
+    "0": 0.15384615384615385,
+    "1": 0.42857142857142855,
+    "2": 0.6666666666666666,
+    "3": 1.0
+  },
+  "gods": [
+    {
+      "id": "esp32_esp32_statelock",
+      "label": "stateLock()",
+      "degree": 9
+    },
+    {
+      "id": "esp32_esp32_stateunlock",
+      "label": "stateUnlock()",
+      "degree": 9
+    },
+    {
+      "id": "esp32_esp32_taskcontrol",
+      "label": "taskControl()",
+      "degree": 4
+    },
+    {
+      "id": "esp32_esp32_taskultrasonic",
+      "label": "taskUltrasonic()",
+      "degree": 4
+    },
+    {
+      "id": "esp32_esp32_taskanalog",
+      "label": "taskAnalog()",
+      "degree": 3
+    },
+    {
+      "id": "esp32_esp32_taskcamuart",
+      "label": "taskCamUart()",
+      "degree": 3
+    },
+    {
+      "id": "esp32_esp32_taskencoder",
+      "label": "taskEncoder()",
+      "degree": 3
+    },
+    {
+      "id": "esp32_esp32_taskimu",
+      "label": "taskIMU()",
+      "degree": 3
+    },
+    {
+      "id": "esp32_esp32_taskmonitor",
+      "label": "taskMonitor()",
+      "degree": 3
+    },
+    {
+      "id": "esp32_esp32_tasktemperature",
+      "label": "taskTemperature()",
+      "degree": 3
+    }
+  ],
+  "surprises": [
+    {
+      "source": "taskControl()",
+      "target": "stateLock()",
+      "source_files": [
+        "ESP32/ESP32.ino",
+        "ESP32/ESP32.ino"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 1 → community 2"
+    },
+    {
+      "source": "taskUltrasonic()",
+      "target": "stateLock()",
+      "source_files": [
+        "ESP32/ESP32.ino",
+        "ESP32/ESP32.ino"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 1 → community 3"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `stateLock()` connect `stateLock` to `ESP32.ino`, `taskControl`, `taskUltrasonic`?",
+      "why": "High betweenness centrality (0.031) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `stateUnlock()` connect `stateLock` to `ESP32.ino`, `taskControl`, `taskUltrasonic`?",
+      "why": "High betweenness centrality (0.031) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `taskControl()` connect `taskControl` to `ESP32.ino`, `stateLock`?",
+      "why": "High betweenness centrality (0.004) - this node is a cross-community bridge."
+    }
+  ]
+}

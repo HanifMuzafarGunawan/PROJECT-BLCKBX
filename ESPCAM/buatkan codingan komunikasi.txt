@@ -1,0 +1,34 @@
+buatkan 
+- codingan komunikasi untk esp cam to esp 32 devkit v1
+- membaca modul RTC
+- menerima data 
+- nyimpen data ke sdcard
+- da nkirim ke MQTT dengan Thingsboard
+
+buatkan dulu codenya, masalah pin akan disesuaikan 
+
+Ini tabelnya, tinggal kamu copy paste aja:
+
+| Modul | Pin modul | ESP32 |
+| --- | --- | --- |
+| Encoder motor | C1 | D13 |
+| Encoder motor | C2 | D14 |
+| L298N | ENA | D25 |
+| L298N | IN1 | D18 |
+| L298N | IN2 | D21 |
+| IMU | SDA | D26 |
+| IMU | SCL | D27 |
+| HC-SR04 | Trig | D23 |
+| HC-SR04 | Echo (lewat pembagi tegangan) | D19 |
+| DS18B20 | DATA | D4 |
+| LDR | OUT | D34 |
+| Joystick | VRx | VP (36) |
+| Joystick | VRy | VN (39) |
+| Potensiometer 1 | Wiper | D32 |
+| Potensiometer 2 | Wiper | D33 |
+| Potensiometer 3 | Wiper | D35 |
+| Saklar rocker | Tengah | D15 |
+| ESP32-CAM | U0T | RX2 (D16) |
+| ESP32-CAM | U0R | TX2 (D17) |
+
+Kolom modulnya aku isi ulang di tiap baris biar pas kamu paste ke Excel atau Google Sheets nggak kosong dan tetap rapi.
